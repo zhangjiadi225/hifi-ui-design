@@ -1,0 +1,4 @@
+interface:
+  display_name: "高保真 UI 设计与评审"
+  short_description: "唯一 UI 技能：点选确认工艺偏好，按需加载高保真还原、生产精修或四维严苛 UI 评审"
+  default_prompt: "使用 $hifi-ui-design，先通过简短点选确认任务目标（HTML原型/生产精修/UI评审/仅拼词）、基线来源与重点工艺维度，按渐进式披露加载对应规范并全屏同级像素精度一次性交付。"
