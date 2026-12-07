@@ -6,9 +6,14 @@ Load this reference when executing **Route C — UI/UX 严苛评审（只审不�
 
 ## 1. Five Audit Axes（五大评审维度）
 
-### Axis 0: Full-Viewport Consistency（全视口一致性 / 反偷懒检查）
-- Check whether non-focal areas (window/status bar, top header, sidebar, nav rail, list rows, avatars, icons, bottom bar, empty background) match the focal widget in precision, density, SVG craft, and token fidelity.
-- Flag any simplified gray blocks, placeholder chrome, inconsistent icon styles, or rough layout scaffolding.
+### Axis 0: Full-Viewport Consistency & Fidelity（全视口一致性 / 反偷懒与防脑补检查）
+- Check whether non-focal areas (window/status bar, top header, sidebar, nav rail, message action bar, disclaimer footer, bottom composer, bottom tab bar) match the focal widget and reference baseline in precision, density, SVG craft, and token fidelity.
+- Explicitly flag **common hallucination / shortcut defects**:
+  - Missing or omitted bottom **Tab Bar** / navigation shell.
+  - Hallucinated **Composer** layout (e.g., drawing a 2-row card with model pills when the real UI is a single-row pill with `+` and mic).
+  - Mismatched **Top Header** alignment, line count, or icon style (e.g., centering a two-line pill when the real UI left-aligns a single-line pill beside a sidebar drawer icon, or inventing extra banners/strips).
+  - Missing or altered **Action Bar** items, right-aligned token/duration stats, or disclaimer lines.
+  - **Studio Bloat**: wrapping the app inside unsolicited multi-panel control consoles or huge side cards that steal layout/attention budget from the real UI.
 
 ### Axis 1: Layout & Spacing（布局与间距）
 - Violations of `4pt/8pt` spacing scale (arbitrary magic numbers like `13px`, `19px`).
@@ -36,7 +41,7 @@ Load this reference when executing **Route C — UI/UX 严苛评审（只审不�
 
 ## 2. Severity Tiers（缺陷分级）
 
-- **P0 — 严重缺陷**：破坏信息层级、全屏局部偷懒/还原失真、缺失关键交互态或无障碍焦点、严重布局溢出/CLS 抖动、对比度不达标（< WCAG AA）。
+- **P0 — 严重缺陷**：破坏信息层级、全屏局部偷懒/缺失 Tab Bar 或脑补错 Composer/Header 结构、喧宾夺主堆砌控制台、缺失关键交互态或无障碍焦点、严重布局溢出/CLS 抖动、对比度不达标（< WCAG AA）。
 - **P1 — 工艺打磨**：破坏同心圆角、单层脏黑阴影/扁平层级、缺乏内高光或极细边框、动效曲线发飘/缺少按压反馈、未用 `tabular-nums`、缺少视觉对齐、SVG 描边不统一。
 
 ---

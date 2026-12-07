@@ -1,6 +1,6 @@
 ---
 name: hifi-ui-design
-description: Create full-page, pixel-level high-fidelity UI mockups as a single HTML file (or refine production UI / run strict 4-pillar UI/UX reviews) with interactive craft briefing and automatic precision prompt assembly. Use for 高保真 UI 稿、界面设计、UI 原型, redesign proposals, "不想写 UI 提示词", or "点菜式做 UI"; asks quick questions on mode, baseline, layout/spacing, depth/surface/material, interaction/motion, and visual tone, assembles strict craft constraints automatically, and delivers highest-quality one-shot output.
+description: Create full-page, pixel-level high-fidelity UI mockups as a single HTML file (or refine production UI / run strict 4-pillar UI/UX reviews) with interactive craft briefing, mandatory screen anatomy extraction, and visual self-verification. Use for 高保真 UI 稿、界面设计、UI 原型, redesign proposals, "不想写 UI 提示词", or "点菜式做 UI"; asks quick questions on mode, baseline, layout/spacing, depth/surface/material, interaction/motion, and visual tone, assembles strict craft constraints automatically, and delivers highest-quality one-shot output.
 ---
 
 # High-Fidelity UI Design, Craft & Strict Review (Progressive Disclosure)
@@ -11,8 +11,9 @@ This is the **single unified UI skill** covering high-fidelity HTML mockups, pro
 
 ## Core Non-Negotiable Contract
 
-- **Zero-Tolerance Full-Page Pixel Fidelity**: Never spend effort detailing only a focal card/modal while approximating or placeholder-boxing surrounding regions (window/status bar, top bar, navigation rail, sidebar, list rows, avatars, icons, bottom composer). Every visible area in the viewport must share the exact same pixel density, token fidelity, geometry precision, and surface craft.
-- **One-Shot Final Quality**: Treat the first handoff as the final production/portfolio deliverable—never emit a rough draft expecting follow-up polish rounds.
+- **Zero-Tolerance Full-Page Pixel Fidelity**: Never spend effort detailing only a focal card/modal while approximating or placeholder-boxing surrounding regions (window/status bar, top header, navigation rail, sidebar, message/action bars, bottom composer, bottom tab bar). Every visible area in the viewport must share the exact same pixel density, token fidelity, geometry precision, and surface craft.
+- **App-First Framing (Anti-Studio-Bloat)**: The real app UI is the sole visual hero. Never wrap it in unsolicited multi-panel "Showcase Studio" dashboards or bulky side control cards that steal layout/attention budget; when state/theme switches are needed, use only a minimal collapsible floating pill/drawer unless the user explicitly asks for a workbench/inspector.
+- **One-Shot Final Quality**: Treat the first handoff as the visually verified final production/portfolio deliverable—never emit a rough draft expecting follow-up polish rounds.
 
 ---
 
@@ -55,17 +56,22 @@ Read **only** the reference module(s) matching the active route:
 
 ### Route A — 高保真单文件 HTML 原型 / 像素级还原
 1. Read [ui-craft-standards.md](references/ui-craft-standards.md).
-2. **Full-Screen Baseline Extraction**:
-   - *Existing product*: trace the **entire render tree** (shell, top/window/status bar, nav/sidebar, shared primitives, CSS variables, surface colors, border opacities, shadows, radii, spacing, font stacks, real SVG paths) and extract exact `:root` tokens. Reuse a prior mockup only after auditing that non-focal areas remain accurate.
-   - *Supplied reference*: inspect every quadrant systematically and faithfully reproduce proportions, spacing, contrast, radii, and typography across the whole canvas. Do not request screenshots when frontend code suffices; ask only for unresolvable material ambiguities.
+2. **Mandatory Top-to-Bottom Screen Anatomy Inventory (Before Writing HTML)**:
+   - *Existing product*: trace the **entire render tree** from the outermost shell (`_layout`, `ScreenFrame`, `NavigationShell`, `TabBar`) down to every visible leaf component (`Header`, `Message` + `ActionBar` + `Footer/Disclaimer`, `Composer`, `BottomTabBar`, `Icons`), and fill out the 6-band Anatomy Inventory in `ui-craft-standards.md`.
+   - **Ban README-Only Shortcuts**: Never rely on `README.md` or directory listings in place of reading the actual rendered `.tsx`/`.vue`/`.html`/`.css` component source.
+   - **Dual-Model Handoff Contract**: When a Planner delegates execution to an Executor, the Planner MUST write the complete 6-band Anatomy Inventory, exact `:root` token values, exact icon list/order, and verbatim copy into the handoff plan—never delegate vague "reproduce existing page" instructions.
+   - **Native-Shell Honesty & Screenshot Ground Truth**: When native OS/framework containers (e.g., native Tab Bar or glass header) cannot be fully determined from JS alone, cross-check supplied screenshots or ask the user for 1 real screenshot instead of guessing. When a screenshot is supplied, treat it as supreme visual ground truth across every horizontal band.
    - *Greenfield*: define a complete `:root` token system upfront before markup.
    - *Scope*: read only needed frontend/style files; skip backend APIs/network clients unless requested.
 3. **4-Pillar Craft Execution**: Apply all standards from `ui-craft-standards.md` across Layout & Spacing, Depth/Surface/Material, Interaction & Motion, and UI/UX & Micro-Craft. Include only demo interactions needed to communicate the design (no fake backend persistence or unrelated flows).
-4. **5-Point Pre-Delivery Audit & Output**: Fix every defect from the 5-point gate in `ui-craft-standards.md` before handoff. Deliver **one self-contained HTML file** (inline CSS/JS, opens directly in browser, zero frameworks/build steps) saved under git-ignored `.context/mockups/` (or artifact/scratch if `.context/` is not git-ignored). Do not emit extra spec docs/scripts or run unsolicited builds/simulators; link the HTML and list what can be tried.
+4. **6-Point Audit & Bounded Visual Self-Check (Look Before Shipping)**:
+   - Fix every defect from the 6-point gate in `ui-craft-standards.md`.
+   - **Never run heavy project builds or device simulators unless authorized, but DO open the generated standalone HTML in a local browser (e.g., `ego-browser` or `playwright` when available), take 1 rendered screenshot pass (top + bottom if scrolled), inspect the PNG visually with `read_file`, and verify every band against the Anatomy Inventory & any user screenshot** before handoff (cap fixes at 2 quick passes and close the browser session cleanly; if no browser tool is available, state that explicitly).
+   - Deliver **one self-contained HTML file** (inline CSS/JS, opens directly in browser, zero frameworks/build steps) saved under git-ignored `.context/mockups/` (or artifact/scratch if `.context/` is not git-ignored). Do not emit extra spec docs/report files; link the HTML, state what can be tried, and report only checks actually performed.
 
 ### Route B — 生产前端页面实现 / 视觉精修
 1. Read [ui-craft-standards.md](references/ui-craft-standards.md).
-2. Extract existing project theme tokens and component patterns, implement changes preserving full-viewport consistency and the selected 4-pillar craft constraints, and verify against the 5-point Audit Gate before reporting completion.
+2. Extract existing project theme tokens and component patterns, implement changes preserving full-viewport consistency and the selected 4-pillar craft constraints, and verify against the Audit Gate before reporting completion.
 
 ### Route C — UI/UX 严苛评审（只审不改）
 1. Read [ui-review-rubric.md](references/ui-review-rubric.md).

@@ -4,6 +4,19 @@ Load this reference when **building or refining** high-fidelity HTML mockups (Ro
 
 ---
 
+## 0. Mandatory Top-to-Bottom Screen Anatomy Inventory（写 HTML 前必做整屏解剖表）
+
+Before writing any HTML/CSS for an existing product or supplied screenshot, trace the **real rendered component files** (never `README.md` summaries) from the outermost shell to leaf nodes and lock every horizontal band below. In Planner → Executor handoffs, the Planner **must** embed this completed inventory directly in the plan:
+
+1. **Outer Shell & Frame（外层壳与画布）**: Device/window frame, safe areas, status bar / Dynamic Island, background surface token, and **App-First framing** (real app UI is the sole hero; no unsolicited multi-panel Studio dashboards or bulky side control cards).
+2. **Top Header（顶部导航栏）**: Exact left/center/right slot alignment (e.g., left-aligned pill next to drawer button vs centered title), exact icon shapes, single-line vs two-line title, and any real sub-bars (ban invented banners/strips).
+3. **Main Content, Action Bar & Footer（主内容区、操作栏与脚注）**: Exact message/card anatomy—whether avatar/header row actually exists, exact action bar icon count/order, right-aligned metadata (tokens, duration, timestamps), and footer/disclaimer line.
+4. **Bottom Composer / Primary Input（底部输入区）**: Exact row count (single-line pill vs multi-row card), exact left/right controls (`+`, model pill, mic vs send button), placeholder text verbatim, and corner radius.
+5. **Bottom Navigation / Tab Bar（底部导航栏）**: Presence/absence of bottom Tab Bar, exact tab count, order, icons, active highlight shape/fill, and safe-area home indicator spacing.
+6. **Real Icons & `:root` Tokens（真实图标与令牌）**: Exact SVG paths/stroke weights and `:root` CSS variables extracted from theme source/screenshots.
+
+---
+
 ## 1. Layout & Spacing（布局与间距）
 
 | Term (EN / 中文) | Executable Engineering Standard |
@@ -64,12 +77,13 @@ Load this reference when **building or refining** high-fidelity HTML mockups (Ro
 
 ---
 
-## 5. Pre-Delivery Pixel-Fidelity & Craft Audit Gate（交付前 5 项必过自检）
+## 5. Pre-Delivery 6-Point Pixel-Fidelity & Visual Verification Gate（交付前 6 项必过自检）
 
 Fix every defect before handing over any HTML mockup or production UI edit:
 
-1. **Full-Viewport Uniformity（全屏零偷懒）**: Are the top/window/status bar, navigation rail, sidebar, secondary lists, avatars, icons, and footer rendered at the **exact same** pixel density and visual fidelity as the focal widget?
+1. **Full-Viewport Uniformity & App-First Framing（全屏零偷懒与主次克制）**: Are the top/window/status bar, navigation rail, sidebar, action bar, composer, and bottom tab bar rendered at the **exact same** pixel density as the focal widget—without unsolicited bloated Studio consoles stealing screen/attention budget?
 2. **Exact Token & Geometry Parity（令牌与同心几何）**: Are all colors, spacing, radii, and borders driven by `:root` / source tokens, and do all nested elements satisfy **concentric radii** (`outer = inner + gap`) and **optical alignment**?
 3. **Surface, Material & Depth Realism（材质与深度质感）**: Are elevation tiers distinct via **tinted neutrals + layered shadows + hairline borders + subtle inset highlights**, with clear dark-mode parity and contrast-safe glass/scrims?
 4. **Interaction & Motion Polish（交互状态与动效细节）**: Do all interactive controls have `hover`, `focus-visible`, `active` (press feedback), and `disabled`, using physics-grounded easing curves, explicit duration tokens, zero CLS, and `prefers-reduced-motion`?
 5. **Typography, SVG & Copy Completeness（排印、图标与文案）**: Do numbers/timestamps use `tabular-nums`, are all UI icons uniform inline SVGs (zero emoji stand-ins), and is all copy authentic with proper overflow truncation?
+6. **Rendered Visual Self-Check（渲染截图核对）**: Open the generated standalone HTML in a local browser, capture a rendered screenshot (top + bottom if scrolled), inspect the PNG visually with `read_file`, and confirm every band matches Section 0's Anatomy Inventory & any supplied screenshot (Header alignment/icons, Action Bar count/metadata/disclaimer, Composer rows/buttons, Bottom Tab Bar presence/order, zero clipping/overlap).
