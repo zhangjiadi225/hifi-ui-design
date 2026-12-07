@@ -55,9 +55,10 @@ Unless the user already gave a complete craft specification and explicitly asked
 Read **only** the reference module(s) matching the active route:
 
 ### Route A — 高保真单文件 HTML 原型 / 像素级还原
-1. Read [ui-craft-standards.md](references/ui-craft-standards.md).
-2. **Mandatory Top-to-Bottom Screen Anatomy Inventory (Before Writing HTML)**:
-   - *Existing product*: trace the **entire render tree** from the outermost shell (`_layout`, `ScreenFrame`, `NavigationShell`, `TabBar`) down to every visible leaf component (`Header`, `Message` + `ActionBar` + `Footer/Disclaimer`, `Composer`, `BottomTabBar`, `Icons`), and fill out the 6-band Anatomy Inventory in `ui-craft-standards.md`.
+1. Read [ui-craft-standards.md](references/ui-craft-standards.md) (and [ui-baseline-cache.md](references/ui-baseline-cache.md) when working on an existing codebase).
+2. **Baseline Cache First + Top-to-Bottom Screen Anatomy Inventory (Before Writing HTML)**:
+   - *Baseline Cache First (Existing Codebase)*: Check the main repository's git-ignored `.context/ui-baselines/` via `git --git-common-dir` (see `ui-baseline-cache.md`, surviving worktree deletion and never committed). Run `git diff --name-only <git_commit>..HEAD -- <watched_paths>` + `git status --short`: reuse directly on **Fresh Hit**, read only changed files on **Partial Hit**, or run full extraction + save clean base-branch cache on **Cache Miss** (never pollute the shared cache with unmerged feature-worktree UI edits).
+   - *Existing product*: trace any uncached/changed render tree from the outermost shell (`_layout`, `ScreenFrame`, `NavigationShell`, `TabBar`) down to every visible leaf component (`Header`, `Message` + `ActionBar` + `Footer/Disclaimer`, `Composer`, `BottomTabBar`, `Icons`), and lock the 6-band Anatomy Inventory in `ui-craft-standards.md`.
    - **Ban README-Only Shortcuts**: Never rely on `README.md` or directory listings in place of reading the actual rendered `.tsx`/`.vue`/`.html`/`.css` component source.
    - **Dual-Model Handoff Contract**: When a Planner delegates execution to an Executor, the Planner MUST write the complete 6-band Anatomy Inventory, exact `:root` token values, exact icon list/order, and verbatim copy into the handoff plan—never delegate vague "reproduce existing page" instructions.
    - **Source-First Autonomy (Never Ask for Screenshots)**: Never ask the user to paste screenshots or launch simulators when repository source code is available. Trace **all** route/layout shells—including native tab/navigation configs (`_layout`, `NativeTabs`, `NavigationShell`, tab icon/label definitions), header slot props, composer leaf components, action bar & disclaimer components, and exact icon/theme tokens—directly from source, combining them with authentic OS visual contracts (e.g., iOS Liquid Glass tab/header geometry) to achieve full-screen fidelity autonomously. If the user *voluntarily* supplies a screenshot, cross-check every horizontal band against it; never require or request one.
@@ -70,8 +71,8 @@ Read **only** the reference module(s) matching the active route:
    - Deliver **one self-contained HTML file** (inline CSS/JS, opens directly in browser, zero frameworks/build steps) saved under git-ignored `.context/mockups/` (or artifact/scratch if `.context/` is not git-ignored). Do not emit extra spec docs/report files; link the HTML, state what can be tried, and report only checks actually performed.
 
 ### Route B — 生产前端页面实现 / 视觉精修
-1. Read [ui-craft-standards.md](references/ui-craft-standards.md).
-2. Extract existing project theme tokens and component patterns, implement changes preserving full-viewport consistency and the selected 4-pillar craft constraints, and verify against the Audit Gate before reporting completion.
+1. Read [ui-craft-standards.md](references/ui-craft-standards.md) (and reuse the main repository's `.context/ui-baselines/` via [ui-baseline-cache.md](references/ui-baseline-cache.md) when available to avoid re-scanning tokens/shells).
+2. Extract or reuse existing project theme tokens and component patterns, implement changes preserving full-viewport consistency and the selected 4-pillar craft constraints, and verify against the Audit Gate before reporting completion.
 
 ### Route C — UI/UX 严苛评审（只审不改）
 1. Read [ui-review-rubric.md](references/ui-review-rubric.md).
